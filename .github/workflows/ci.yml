@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        ai: ['6', '7']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm install --no-save ai@^${{ matrix.ai }}
+      - run: npm run typecheck
+        if: matrix.ai == '7'
+      - run: npm run build
+      # Live tests run only when the HIREBASE_API_KEY secret is set.
+      - run: npm test
+        env:
+          HIREBASE_API_KEY: ${{ secrets.HIREBASE_API_KEY }}

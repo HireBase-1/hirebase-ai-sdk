@@ -1,0 +1,60 @@
+{
+  "name": "hirebase-ai-sdk",
+  "version": "0.1.0",
+  "description": "Hirebase job data tools for the Vercel AI SDK: search live job postings, read a posting, and get salary and hiring-trend numbers.",
+  "keywords": [
+    "ai-sdk",
+    "vercel",
+    "ai",
+    "tools",
+    "agents",
+    "jobs",
+    "job-search",
+    "hiring",
+    "salary",
+    "hirebase"
+  ],
+  "homepage": "https://www.hirebase.org/docs/ai-sdk",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HireBase-1/hirebase-ai-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/HireBase-1/hirebase-ai-sdk/issues"
+  },
+  "license": "MIT",
+  "author": "Hirebase (https://www.hirebase.org)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "ai": "^6.0.0 || ^7.0.0"
+  },
+  "dependencies": {
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "ai": "^7.0.188",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  }
+}
